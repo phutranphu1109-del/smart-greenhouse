@@ -1,0 +1,37 @@
+# F04/F07/F09 – T08, T09, T10, T15 gateway settings.
+# Copy to config.yaml (gitignored) and fill in.
+
+local_mqtt:            # Mosquitto on this laptop/Pi; the hub and Tasmota publish here
+  host: localhost
+  port: 1883
+
+coreiot:               # ThingsBoard gateway MQTT API
+  host: coreiot.example
+  port: 1883
+  gateway_token: put-gateway-access-token-here
+
+child_devices:         # names shown on CoreIOT (one per device profile)
+  pot_a: Pot A
+  pot_b: Pot B
+  climate: Climate
+  relays: Relays
+
+tasmota:
+  topic: greenhouse    # cmnd/greenhouse/PowerN, tele/greenhouse/SENSOR
+  relays:              # RPC method -> Tasmota relay number
+    setPump: 1
+    setFan: 2
+    setLight: 3
+    setMister: 4
+
+history:
+  db_path: gateway/history.sqlite
+
+forecast:              # F09 / T09
+  window_hours: 6
+  threshold_percent: 30
+  interval_minutes: 10
+
+web:                   # T10
+  host: 0.0.0.0
+  port: 5000
