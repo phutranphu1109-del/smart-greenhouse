@@ -1,0 +1,10 @@
+# Soil node (board 2, Yolo:Bit ESP32-S3, MAC 10:20:BA:59:9E:8C, NODE_ID 2 = Pot B) – ESP-NOW sender
+# captured 2026-12-09 09:26 on the hotspot network (laptop 172.20.10.5)
+
+[soil] raw 117 -> 4.0 %, seq 93 sent
+[soil] raw 117 -> 4.0 %, seq 94 sent
+[soil] raw 120 -> 4.1 %, seq 95 sent
+[soil] raw 119 -> 4.1 %, seq 96 sent
+[soil] raw 114 -> 3.9 %, seq 97 sent
+[soil] raw 120 -> 4.1 %, seq 98 sent
+[soil] raw 120 -> 4.1 %, seq 99 sent

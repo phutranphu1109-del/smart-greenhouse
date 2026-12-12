@@ -1,0 +1,70 @@
+# T14 – OTA on the soil node (board 2, Yolo:Bit ESP32-S3, MAC 10:20:BA:59:9E:8C, CoreIOT device Soil Node B)
+# serial log captured from 2026-12-09 10:28:12; each line prefixed with the laptop time
+
+10:28:22  [soil] raw 173 -> 6.0 %, seq 5 sent
+10:28:42  [soil] raw 152 -> 5.2 %, seq 6 sent
+10:28:42  [soil] raw 164 -> 5.7 %, seq 7 sent
+10:28:52  [soil] raw 149 -> 5.1 %, seq 8 sent
+10:29:02  [soil] raw 164 -> 5.7 %, seq 9 sent
+10:29:22  [soil] raw 140 -> 4.8 %, seq 10 sent
+10:29:22  [soil] raw 155 -> 5.3 %, seq 11 sent
+10:29:32  [soil] raw 161 -> 5.6 %, seq 12 sent
+10:29:42  [soil] raw 148 -> 5.1 %, seq 13 sent
+10:29:52  [soil] raw 135 -> 4.7 %, seq 14 sent
+10:30:02  [soil] raw 147 -> 5.1 %, seq 15 sent
+10:30:12  [soil] raw 144 -> 5.0 %, seq 16 sent
+10:30:22  [soil] raw 138 -> 4.8 %, seq 17 sent
+10:30:32  [soil] raw 130 -> 4.5 %, seq 18 sent
+10:30:42  [soil] raw 132 -> 4.6 %, seq 19 sent
+10:30:52  [soil] raw 143 -> 4.9 %, seq 20 sent
+10:31:02  [soil] raw 132 -> 4.6 %, seq 21 sent
+10:31:12  [soil] raw 121 -> 4.2 %, seq 22 sent
+10:31:32  [soil] raw 133 -> 4.6 %, seq 23 sent
+10:31:32  [soil] raw 135 -> 4.7 %, seq 24 sent
+10:31:42  [soil] raw 128 -> 4.4 %, seq 25 sent
+10:31:52  [soil] raw 140 -> 4.8 %, seq 26 sent
+10:32:02  [soil] raw 134 -> 4.6 %, seq 27 sent
+10:32:12  [soil] raw 133 -> 4.6 %, seq 28 sent
+10:32:32  [soil] raw 126 -> 4.3 %, seq 29 sent
+10:32:32  [soil] raw 121 -> 4.2 %, seq 30 sent
+10:32:52  [soil] raw 121 -> 4.2 %, seq 31 sent
+10:32:52  [soil] raw 131 -> 4.5 %, seq 32 sent
+10:33:02  [soil] raw 127 -> 4.4 %, seq 33 sent
+10:33:22  [soil] raw 127 -> 4.4 %, seq 34 sent
+10:33:22  [soil] raw 123 -> 4.2 %, seq 35 sent
+10:33:32  [soil] raw 121 -> 4.2 %, seq 36 sent
+10:33:42  [soil] raw 124 -> 4.3 %, seq 37 sent
+10:33:52  [soil] raw 127 -> 4.4 %, seq 38 sent
+10:33:55  [ota] 1.0.0 -> 1.0.1, 730480 bytes, SHA256
+10:33:55  [ota] DOWNLOADING
+10:34:10  [ota] 102400 / 730480 bytes
+10:34:22  [ota] 204800 / 730480 bytes
+10:34:35  [ota] 307200 / 730480 bytes
+10:34:50  [ota] 409600 / 730480 bytes
+10:35:15  [ota] 512000 / 730480 bytes
+10:35:15  [ota] 614400 / 730480 bytes
+10:35:31  [ota] 716800 / 730480 bytes
+10:35:33  [ota] DOWNLOADED
+10:35:33  [ota] VERIFIED
+10:35:34  [ota] UPDATING
+10:35:34  [ota] rebooting into the new firmware
+10:35:34  ESP-ROM:esp32s3-20210327
+10:35:34  Build:Mar 27 2021
+10:35:34  rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+10:35:34  Saved PC:0x4207d72a
+10:35:34  SPIWP:0xee
+10:35:34  mode:DIO, clock div:1
+10:35:34  load:0x3fce3808,len:0x4bc
+10:35:34  load:0x403c9700,len:0xbd8
+10:35:34  load:0x403cc700,len:0x2a0c
+10:35:34  entry 0x403c98d0
+10:35:35  
+10:35:35  Soil node 2, fw_version 101 (1.0.1)
+10:35:36  [wifi] connected, channel 6
+10:35:36  [espnow] sending to FF:FF:FF:FF:FF:FF
+10:35:44  [soil] raw 136 -> 4.7 %, seq 1 sent
+10:35:45  [ota] connected to CoreIOT as soil_node 1.0.1
+10:35:46  [ota] UPDATED
+10:35:54  [soil] raw 120 -> 4.1 %, seq 2 sent
+10:36:04  [soil] raw 127 -> 4.4 %, seq 3 sent
+10:36:14  [soil] raw 128 -> 4.4 %, seq 4 sent

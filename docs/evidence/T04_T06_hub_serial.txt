@@ -1,0 +1,26 @@
+# Hub (board 1, Yolo:Bit ESP32-S3, MAC 10:20:BA:59:9B:80) – Pot A local probe, Pot B over ESP-NOW, on-device TinyML
+# captured 2026-12-09 09:26 on the hotspot network (laptop 172.20.10.5)
+
+[local] soil raw 0 -> 0.0 %, light raw 3724 -> 931 lux
+[pot] A: 0.0 % seq 11 lost 0 fw 100
+[pot] B: 4.0 % seq 93 lost 0 fw 100
+[local] soil raw 0 -> 0.0 %, light raw 3703 -> 926 lux
+[pot] A: 0.0 % seq 12 lost 0 fw 100
+[pot] B: 4.0 % seq 94 lost 0 fw 100
+[local] soil raw 0 -> 0.0 %, light raw 3727 -> 932 lux
+[pot] A: 0.0 % seq 13 lost 0 fw 100
+[pot] B: 4.1 % seq 95 lost 0 fw 100
+[local] soil raw 0 -> 0.0 %, light raw 3722 -> 930 lux
+[pot] A: 0.0 % seq 14 lost 0 fw 100
+[pot] B: 4.1 % seq 96 lost 0 fw 100
+[local] soil raw 0 -> 0.0 %, light raw 3730 -> 932 lux
+[pot] A: 0.0 % seq 15 lost 0 fw 100
+[pot] B: 3.9 % seq 97 lost 0 fw 100
+[ml] pot A: m=0.0 rate=0.00 T=27.4 H=70 L=932 min=1440 -> water_soon (0.58) 253 us
+[ml] pot B: m=3.9 rate=0.00 T=27.4 H=70 L=932 min=1440 -> water_soon (0.58) 184 us
+[local] soil raw 0 -> 0.0 %, light raw 3718 -> 930 lux
+[pot] A: 0.0 % seq 16 lost 0 fw 100
+[pot] B: 4.1 % seq 98 lost 0 fw 100
+[local] soil raw 0 -> 0.0 %, light raw 3716 -> 929 lux
+[pot] A: 0.0 % seq 17 lost 0 fw 100
+[pot] B: 4.1 % seq 99 lost 0 fw 100

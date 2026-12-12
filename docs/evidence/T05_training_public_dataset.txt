@@ -1,0 +1,15 @@
+# T05 â€“ training on public dataset (Mendeley jtsyb593fy, CC BY 4.0, rescaled) + synthetic data, 2026-12-09 11:15
+# python -m ai.data_tool.import_public ... ; labeler ai/data/combined.csv ; trainer ai/data/labeled.csv 4 ; exporter
+train rows 42630, test rows (last day) 5761
+test accuracy: 87.3 %
+confusion matrix (rows = true, cols = predicted): ok, water_soon, water_now, overwatered
+[[4998  270    0    0]
+ [ 138   34   62    0]
+ [ 190   69    0    0]
+ [   0    0    0    0]]
+D:\Downloads\smart-greenhouse\.venv\Lib\site-packages\tensorflow\lite\python\convert.py:846: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+int8 model: 3544 bytes (3.5 KB) -> firmware/hub/include/model.h
+int8 test accuracy 87.5 % (float model 87.3 %)
+input quant scale/zero (0.011426065117120743, 32), output (0.00390625, -128)
+PC inference ~14 µs per row (measure on the ESP32 with micros())

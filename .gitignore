@@ -37,3 +37,14 @@ bonus/thingsboard-local/logs/
 # --- OS ---
 .DS_Store
 Thumbs.db
+
+# Demo video footage and voice-over (about 900 MB, too big for GitHub; share the final video by link)
+videos/
+
+# Kept locally, not needed in the repo
+.vscode/
+ai/models_backup_synthetic/
+tools/pin_finder/
+tools/output_finder/
+# Video scripts: the .md files are the source, the PDFs are printed copies
+docs/video_scripts/*.pdf
