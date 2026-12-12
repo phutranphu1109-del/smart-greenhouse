@@ -1,0 +1,25 @@
+{
+  "name": "Pot",
+  "description": "F01/F03/F04 – T11, T15: soil pot (gateway child), uses the Greenhouse rule chain",
+  "type": "DEFAULT",
+  "transportType": "DEFAULT",
+  "provisionType": "DISABLED",
+  "defaultRuleChainId": {
+    "entityType": "RULE_CHAIN",
+    "id": "cfd31340-dd8d-11f1-9298-f795494fee72"
+  },
+  "default": false,
+  "profileData": {
+    "configuration": {
+      "type": "DEFAULT"
+    },
+    "transportConfiguration": {
+      "type": "DEFAULT"
+    },
+    "provisionConfiguration": {
+      "type": "DISABLED",
+      "provisionDeviceSecret": null
+    },
+    "alarms": null
+  }
+}
