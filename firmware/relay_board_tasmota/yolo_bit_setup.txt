@@ -1,0 +1,42 @@
+// F04, F05 / T01 – Tasmota on an OhStem Yolo:Bit (ESP32-S3) instead of the 4-relay board.
+// Used on the test day (2026-12-09): kit B's Yolo:Bit ran Tasmota 16.0.0 (tasmota32s3.factory.bin,
+// flashed with esptool at 0x0). The hub (kit A) had USE_LOCAL_ACTUATORS 0 so only Tasmota switched.
+// Paste each block into Tools -> Console. Lines starting with // are notes.
+// Pins measured on the kit 2026-12-09: P0 = GPIO1 light sensor, P2 = GPIO4 fan, 25 RGB LEDs on GPIO45,
+// Grove I2C on P19.P20 = SDA 11 / SCL 12 (DHT20 shows up as AHT2X, not plugged in that day).
+
+// --- 1. Pins (Configuration -> Module would also work) -----------------------------------
+// Relay1 on spare GPIO5 so the fan is POWER2 and the LEDs POWER3, the same numbers as the
+// 4-relay board, so the gateway mapping (setFan -> Power2, setLight -> Power3) doesn't change.
+Backlog Gpio5 224; Gpio4 225; Gpio45 1376; Gpio1 4864; Gpio11 640; Gpio12 608
+Backlog Pixels 25; PowerOnState 0; Timezone 7; TelePeriod 10
+
+// --- 2. Light sensor ----------------------------------------------------------------------
+// "ADC Light" assumes an LDR divider and read 0-4 on this module, so use "ADC Range" instead.
+// Raw 0..4095 -> 0..1024, about the same scale as the hub's 0.25 lux per count.
+// TODO(verify on hardware): calibrate against a phone lux meter.
+// Send this AFTER the board restarted from block 1: sent too early it is lost (seen 2026-12-11,
+// Range1 read ~64 instead of ~665). Same for "Pixels 25" (Unknown until GPIO45 is active).
+// The clock may stay at 1970 (NTP blocked on the hotspot): Backlog Timezone 7; Time <unix epoch>.
+AdcParam1 6,0,4095,0,1024
+
+// --- 3. Wi-Fi + MQTT (hotspot values are in the gitignored notes, not here) -------------------
+// Backlog SSID1 <wifi>; Password1 <pass>; MqttHost <laptop IP>; MqttPort 1883; Topic greenhouse; FullTopic %prefix%/%topic%/; DeviceName Greenhouse-Tasmota
+
+// --- 4. Rules -----------------------------------------------------------------------------
+// Rule1 – F05 cooling with the DHT20 (AHT2X): fan ON above 32 °C, OFF below 30 °C.
+// NOTE 2026-12-11: the stock tasmota32s3 build has no AHT2x driver, so this rule never fires.
+// The same 32/30 °C rule runs instead in aht20_fan.be, saved on the board as autoexec.be.
+Rule1 ON AHT2X#Temperature>32 DO Power2 ON ENDON ON AHT2X#Temperature<30 DO Power2 OFF ENDON ON AHT2X#Temperature>35 DO Publish greenhouse/climate/temperature %value% ENDON
+
+// Rule2 – F04 grow light: ON when it gets dark (< 200) between 06:00 and 18:00, OFF when bright again (> 300; 700 was above our room light, which read ~378)
+// or at 18:00. Learned on the day: a comparison trigger fires on EVERY new reading, so the first
+// version switched the LEDs back on 1-2 s after a manual OFF. Var2 remembers "dark already handled",
+// so the rule only acts when the level crosses a threshold and a manual T3 / dashboard OFF sticks.
+Rule2 ON ANALOG#Range1 DO Var1 %value% ENDON ON ANALOG#Range1<200 DO IF ((Var2==0) AND (%time%>=360) AND (%time%<1080)) Backlog Var2 1; Power3 ON ENDIF ENDON ON ANALOG#Range1>300 DO IF (Var2==1) Backlog Var2 0; Power3 OFF ENDIF ENDON ON Time#Minute=1080 DO Backlog Var2 0; Power3 OFF ENDON
+
+Backlog Rule1 1; Rule2 1
+
+// --- 5. Check -----------------------------------------------------------------------------
+// Main page buttons: Toggle 1 = spare GPIO5 (nothing attached), Toggle 2 = fan, "T3" = LEDs.
+// Console shows cmnd/greenhouse/Power3 from the dashboard and stat/greenhouse/POWER3 replies.

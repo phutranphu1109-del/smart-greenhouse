@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- F07 / T07 – hub web page, served from LittleFS by the hub itself (no internet needed) -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenhouse Hub</title>
+<style>
+  :root { --bg:#f4f6f3; --card:#fff; --text:#1d2a1f; --muted:#66746a; --line:#dfe5df; --green:#2f8f4e; --red:#c0392b; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#121714; --card:#1b221d; --text:#e3ebe5; --muted:#95a39a; --line:#2c372f; } }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:16px; font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); }
+  h1 { font-size:1.25rem; margin:0 0 4px; } .muted { color:var(--muted); font-size:.85rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:12px 0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .big { font-size:2rem; font-weight:700; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:6px; color:#fff; background:#888; font-weight:600; }
+  .ok { background:var(--green); } .water_soon { background:#d4a017; } .water_now { background:var(--red); } .overwatered { background:#2f6fd6; }
+  .row { display:flex; justify-content:space-between; padding:2px 0; }
+  .buttons { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  button { padding:14px 4px; font-size:1rem; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--text); }
+  button.on { background:var(--green); color:#fff; }
+  @media (max-width:480px) { .buttons { grid-template-columns:repeat(2,1fr); } }
+</style>
+</head>
+<body>
+<h1>🌱 Greenhouse Hub</h1>
+<div class="muted" id="info">connecting…</div>
+<div class="grid" id="pots"></div>
+<div class="grid">
+  <div class="card">
+    <div class="row"><span>Temperature</span><b id="t">–</b></div>
+    <div class="row"><span>Humidity</span><b id="h">–</b></div>
+    <div class="row"><span>Light</span><b id="l">–</b></div>
+    <div class="row"><span>Tank</span><b id="tank">–</b></div>
+  </div>
+</div>
+<div class="card">
+  <div class="buttons">
+    <button data-r="pump">Pump</button><button data-r="fan">Fan</button>
+    <button data-r="light">Light</button><button data-r="mister">Mister</button>
+  </div>
+  <p class="muted">Buttons go through the gateway (pump safety timer and tank block apply).</p>
+</div>
+<script>
+const NAMES = {ok:"OK", water_soon:"Water soon", water_now:"Water now", overwatered:"Overwatered", none:"waiting"};
+let relays = {};
+const f = (v, u, d=1) => v === undefined ? "–" : `${Number(v).toFixed(d)} ${u}`;
+async function refresh() {
+  try {
+    const s = await (await fetch("/api/state")).json();
+    document.getElementById("pots").innerHTML = s.pots.map(p => `
+      <div class="card"><b>Pot ${p.name}</b>
+        <div class="big">${f(p.moisture, "%")}</div>
+        <span class="badge ${p.prediction}">${NAMES[p.prediction] || p.prediction}${p.prediction !== "none" ? " " + Math.round(p.confidence * 100) + "%" : ""}</span>
+        <div class="muted">rate ${f(p.rate, "%/h", 2)} · seq ${p.seq} · lost ${p.lost}/${p.received + p.lost} · node fw ${p.fw_version}</div>
+      </div>`).join("");
+    document.getElementById("t").textContent = f(s.temperature, "°C");
+    document.getElementById("h").textContent = f(s.humidity, "%", 0);
+    document.getElementById("l").textContent = f(s.light, "lux", 0);
+    document.getElementById("tank").textContent = s.tank_empty ? "EMPTY" : "OK";
+    document.getElementById("info").textContent =
+      `hub fw ${s.fw_version} · model ${s.model_version} · inference ${s.inference_us} µs · MQTT ${s.mqtt ? "ok" : "offline"} · up ${s.uptime_s}s`;
+    relays = s.relays;
+    document.querySelectorAll("[data-r]").forEach(b => b.classList.toggle("on", !!relays[b.dataset.r]));
+  } catch (e) { document.getElementById("info").textContent = "hub not reachable"; }
+}
+document.querySelectorAll("[data-r]").forEach(b => b.onclick = async () => {
+  const r = b.dataset.r;
+  await fetch(`/api/relay?name=${r}&on=${relays[r] ? 0 : 1}`, {method: "POST"});
+  setTimeout(refresh, 800);
+});
+refresh(); setInterval(refresh, 2000);
+</script>
+</body>
+</html>

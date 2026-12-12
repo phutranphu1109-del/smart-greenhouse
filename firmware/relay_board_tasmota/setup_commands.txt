@@ -1,0 +1,37 @@
+// F02, F04, F05, F06 / T01 – paste these into the Tasmota console (Tools -> Console), one block at a time.
+// Lines starting with // are notes, don't paste them.
+// TODO(verify on hardware): this is the lab template (YD-ESP32-C3-4IN4OUT) with our changes.
+// The TA's board is a purple QSZNTEC ESP32; check its chip + pin labels before step 1.
+
+// --- 1. Board template --------------------------------------------------------------------
+// Based on the lab template, changed for the greenhouse:
+//   GPIO0  160 = Switch1   (input 1, float switch; lab template had Button1)
+//   GPIO1   33 = Button2   (input 2, unused)
+//   GPIO2  640 = I2C SDA   (SHT30 + BH1750)  TODO(verify on hardware): free pins on the board
+//   GPIO3  608 = I2C SCL
+//   GPIO4-7 224-227 = Relay1-4: pump, fan, grow light, mister
+//   GPIO8/9 34/35 = Button3/4 (inputs 3/4, unused)
+Backlog Template {"NAME":"Greenhouse-4R","GPIO":[160,33,640,608,224,225,226,227,34,35,0,0,0,0,0,0,0,0,0,0,0,0],"FLAG":0,"BASE":1}; Module 0
+
+// --- 2. MQTT to the gateway's Mosquitto + topic "greenhouse" --------------------------------
+// TODO(verify on hardware): MqttHost = the gateway laptop/Pi IP on the greenhouse Wi-Fi
+Backlog MqttHost 192.168.1.100; MqttPort 1883; MqttUser 0; MqttPassword 0; Topic greenhouse; FullTopic %prefix%/%topic%/
+
+// --- 3. Behaviour -------------------------------------------------------------------------
+//   TelePeriod 30   F02: SENSOR + STATE every 30 s (the >35 °C alert is pushed at once by Rule1)
+//   Timezone 7      Vietnam, needed for the 06:00-18:00 light window
+//   SetOption114 1  switches only send MQTT/rule events, they don't toggle relays
+//   SwitchMode1 1   float switch: State follows the input (0 = open, 1 = closed)
+//   PulseTime1 100  pump relay turns itself OFF after 10 s even without an OFF command (safety)
+//   PowerOnState 0  all relays OFF after a power cut / reboot (never boot with the pump on)
+Backlog TelePeriod 30; Timezone 7; SetOption114 1; SwitchMode1 1; PulseTime1 100; PowerOnState 0
+
+// --- 4. Rules: paste the 3 rules from rules.txt, then enable them --------------------------
+Backlog Rule1 1; Rule2 1; Rule3 1
+
+// --- 5. Check ------------------------------------------------------------------------------
+//   Status 8            -> should list SHT3X and BH1750 values
+//   I2CScan             -> SHT30 at 0x44 (or 0x45), BH1750 at 0x23 (or 0x5C)
+//   Rule1 / Rule2 / Rule3 -> prints each rule and ON/OFF
+//   On the gateway: mosquitto_sub -t "tele/greenhouse/#" -v
+// Save Configuration -> Backup and commit nothing secret (the backup has the Wi-Fi password!).

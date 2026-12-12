@@ -1,0 +1,9 @@
+{
+  "name": "greenhouse_common",
+  "version": "1.0.0",
+  "description": "F01/T06 packet struct + F08/T14 CoreIOT OTA client, shared by the soil nodes and the hub",
+  "frameworks": "arduino",
+  "platforms": "espressif32",
+  "build": { "srcDir": "src", "includeDir": "include" },
+  "dependencies": { "knolleary/PubSubClient": "^2.8", "bblanchon/ArduinoJson": "^7.0.0" }
+}

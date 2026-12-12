@@ -1,0 +1,25 @@
+// F04, F05, F06 / T01 – Tasmota rules. Paste each "RuleN ..." line into the console as ONE line
+// (each rule set max 511 characters). They run on the board itself, so fan, light and the tank
+// lock keep working when Wi-Fi, the gateway or CoreIOT are down.
+// Note (seen on hardware 2026-12-09): a comparison trigger fires on EVERY new reading while it is
+// true. Repeating "Power2 ON" is harmless, but it overrides a manual OFF; see yolo_bit_setup.txt
+// for the Var2 "only on crossing" version used on the test day.
+
+// --- Rule1 – F05 cooling + fast high-temperature alert --------------------------------------
+//   fan (relay 2) ON above 32 °C, OFF below 30 °C (2 °C hysteresis so it doesn't flap)
+//   above 35 °C: publish the value right away, the gateway forwards it to CoreIOT as Climate
+//   telemetry, so the alarm doesn't wait for the 30 s TelePeriod (F05: alert within 10 s)
+Rule1 ON SHT3X#Temperature>32 DO Power2 ON ENDON ON SHT3X#Temperature<30 DO Power2 OFF ENDON ON SHT3X#Temperature>35 DO Publish greenhouse/climate/temperature %value% ENDON
+
+// --- Rule2 – F06 grow light: ON when < 200 lux between 06:00 and 18:00 ----------------------
+//   Var1 keeps the last lux value so the 06:00 trigger can check it.
+//   OFF above 700 lux: the LED strip itself adds light, so the off-level must be well above 200.
+//   TODO(verify on hardware): measure how many lux the LED strip adds and adjust 700.
+//   %time% = minutes since midnight (360 = 06:00, 1080 = 18:00). Needs IF support
+//   (USE_EXPRESSION + SUPPORT_IF_STATEMENT, included in the normal tasmota32 builds).
+Rule2 ON BH1750#Illuminance DO Var1 %value% ENDON ON BH1750#Illuminance<200 DO IF ((%time%>=360) AND (%time%<1080)) Power3 ON ENDIF ENDON ON BH1750#Illuminance>700 DO Power3 OFF ENDON ON Time#Minute=360 DO IF (%var1%<200) Power3 ON ENDIF ENDON ON Time#Minute=1080 DO Power3 OFF ENDON
+
+// --- Rule3 – F04 tank float switch (input 1 = Switch1) ---------------------------------------
+//   TODO(verify on hardware): with your float switch, which state means "empty"? Swap 0/1 if needed.
+//   Empty: pump OFF right away + tell the gateway (it blocks setPump and CoreIOT raises "Refill tank").
+Rule3 ON Switch1#State=0 DO Backlog Power1 OFF; Publish greenhouse/alarm tank_empty ENDON ON Switch1#State=1 DO Publish greenhouse/alarm tank_ok ENDON

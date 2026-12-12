@@ -1,0 +1,46 @@
+# N07 (bonus) / F07 – self-hosted ThingsBoard CE on the gateway laptop, a drop-in local CoreIOT.
+# Follows the official "ThingsBoard CE + PostgreSQL" Docker setup.
+#
+# First time only (creates the database; LOAD_DEMO adds the tenant@thingsboard.org account):
+#   docker compose --env-file ../../.env run --rm -e INSTALL_TB=true -e LOAD_DEMO=true thingsboard-ce
+# Then:
+#   docker compose --env-file ../../.env up -d       # UI: http://localhost:8080
+#   docker compose logs -f thingsboard-ce
+#
+# MQTT is published on host port 1884 because Mosquitto already uses 1883 on this laptop.
+# Point the gateway at it: coreiot.host: localhost, coreiot.port: 1884.
+services:
+  postgres:
+    image: postgres:16
+    restart: always
+    environment:
+      POSTGRES_DB: thingsboard
+      POSTGRES_PASSWORD: ${TB_POSTGRES_PASSWORD:-change-me}
+    volumes:
+      - tb-postgres-data:/var/lib/postgresql/data
+
+  thingsboard-ce:
+    image: thingsboard/tb-node:3.9.1
+    restart: always
+    depends_on:
+      - postgres
+    ports:
+      - "8080:8080"     # web UI + REST API
+      - "1884:1883"     # device / gateway MQTT (host 1884 -> container 1883)
+      - "7070:7070"     # edge RPC (unused, kept as in the official file)
+    environment:
+      TB_SERVICE_ID: tb-ce-node
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/thingsboard
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: ${TB_POSTGRES_PASSWORD:-change-me}
+    volumes:
+      - tb-logs:/var/log/thingsboard
+    logging:
+      driver: json-file
+      options:
+        max-size: "100m"
+        max-file: "3"
+
+volumes:
+  tb-postgres-data:
+  tb-logs:
