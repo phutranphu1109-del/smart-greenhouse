@@ -1,0 +1,12 @@
+# F07 / T08 – fallback MQTT broker for testing when Mosquitto isn't installed.
+#   pip install amqtt
+#   amqtt -c tools/test_broker.yaml
+# Change the port to 1884 and run a second copy to fake CoreIOT locally
+# (set coreiot.host: localhost, port: 1884 in gateway/config.yaml).
+listeners:
+  default:
+    type: tcp
+    bind: 0.0.0.0:1883
+plugins:
+  amqtt.plugins.authentication.AnonymousAuthPlugin:
+    allow_anonymous: true
