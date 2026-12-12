@@ -48,3 +48,6 @@ tools/pin_finder/
 tools/output_finder/
 # Video scripts: the .md files are the source, the PDFs are printed copies
 docs/video_scripts/*.pdf
+
+# Instructions for the AI coding assistant (kept locally)
+CLAUDE.md
