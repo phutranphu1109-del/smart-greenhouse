@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- F07 / T10 – gateway monitoring and control page -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Greenhouse Gateway</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Smart Greenhouse – Gateway</h1>
+    <span id="cloud" class="pill">CoreIOT …</span>
+  </header>
+
+  <section class="grid">
+    <div class="card" id="pot-A"><h2>Pot A</h2><div class="big">–</div><div class="pred"></div><div class="small"></div></div>
+    <div class="card" id="pot-B"><h2>Pot B</h2><div class="big">–</div><div class="pred"></div><div class="small"></div></div>
+    <div class="card"><h2>Climate</h2>
+      <div class="row"><span>Temperature</span><b id="temperature">–</b></div>
+      <div class="row"><span>Humidity</span><b id="humidity">–</b></div>
+      <div class="row"><span>Light</span><b id="light">–</b></div>
+      <div class="row"><span>Tank</span><b id="tank">–</b></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Relays</h2>
+    <div class="buttons">
+      <button data-relay="pump">Pump</button>
+      <button data-relay="fan">Fan</button>
+      <button data-relay="light">Light</button>
+      <button data-relay="mister">Mister</button>
+    </div>
+    <p class="small">Pump stops by itself after the safety timeout.</p>
+  </section>
+
+  <section class="card">
+    <h2>Moisture history</h2>
+    <label>Hours <select id="hours"><option>1</option><option selected>6</option><option>24</option></select></label>
+    <canvas id="chart" width="900" height="260"></canvas>
+    <div class="legend"><span class="a">Pot A</span> <span class="b">Pot B</span> <span class="t">30 % threshold</span></div>
+  </section>
+
+  <section class="card">
+    <h2>Events (watering, alarms, forecast)</h2>
+    <table><thead><tr><th>Time</th><th>Kind</th><th>Detail</th></tr></thead><tbody id="events"></tbody></table>
+  </section>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

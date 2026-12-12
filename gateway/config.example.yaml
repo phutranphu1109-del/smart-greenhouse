@@ -10,14 +10,16 @@ coreiot:               # ThingsBoard gateway MQTT API
   port: 1883
   gateway_token: put-gateway-access-token-here
 
-child_devices:         # names shown on CoreIOT (one per device profile)
-  pot_a: Pot A
-  pot_b: Pot B
-  climate: Climate
-  relays: Relays
+child_devices:         # name shown on CoreIOT + its device profile (type)
+  pot_a:   {name: Pot A,   type: Pot}
+  pot_b:   {name: Pot B,   type: Pot}
+  climate: {name: Climate, type: Climate}
+  relays:  {name: Relays,  type: Relays}
+  hub:     {name: Hub,     type: Hub}
 
 tasmota:
   topic: greenhouse    # cmnd/greenhouse/PowerN, tele/greenhouse/SENSOR
+  pump_max_seconds: 10 # safety: gateway turns the pump off after this even without an "off" RPC
   relays:              # RPC method -> Tasmota relay number
     setPump: 1
     setFan: 2

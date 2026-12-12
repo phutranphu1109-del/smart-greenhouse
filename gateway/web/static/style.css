@@ -1,0 +1,31 @@
+/* F07 / T10 – gateway page styles (no external fonts/CDN so it works offline) */
+:root { --bg: #f4f6f3; --card: #fff; --text: #1d2a1f; --muted: #66746a; --line: #dfe5df;
+        --green: #2f8f4e; --a: #2f6fd6; --b: #d9822b; --warn: #c0392b; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #121714; --card: #1b221d; --text: #e3ebe5; --muted: #95a39a; --line: #2c372f; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+h1 { font-size: 1.3rem; margin: 0; }
+h2 { font-size: 1rem; margin: 0 0 8px; color: var(--muted); font-weight: 600; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+.big { font-size: 2.2rem; font-weight: 700; }
+.small { font-size: .85rem; color: var(--muted); }
+.row { display: flex; justify-content: space-between; padding: 3px 0; }
+.pill { padding: 4px 10px; border-radius: 99px; font-size: .85rem; border: 1px solid var(--line); }
+.pill.ok { background: var(--green); color: #fff; } .pill.bad { background: var(--warn); color: #fff; }
+.pred { display: inline-block; margin: 4px 0; padding: 2px 8px; border-radius: 6px; font-weight: 600; color: #fff; background: #888; }
+.pred.ok { background: var(--green); } .pred.water_soon { background: #d4a017; }
+.pred.water_now { background: var(--warn); } .pred.overwatered { background: var(--a); }
+.buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+button { padding: 14px 6px; font-size: 1rem; border-radius: 8px; border: 1px solid var(--line);
+         background: var(--bg); color: var(--text); cursor: pointer; }
+button.on { background: var(--green); color: #fff; border-color: var(--green); }
+canvas { width: 100%; height: auto; margin-top: 8px; }
+.legend span { margin-right: 14px; font-size: .85rem; } .legend span::before { content: "■ "; }
+.legend .a::before { color: var(--a); } .legend .b::before { color: var(--b); } .legend .t::before { color: var(--warn); }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { text-align: left; padding: 5px; border-bottom: 1px solid var(--line); }
+@media (max-width: 480px) { .buttons { grid-template-columns: repeat(2, 1fr); } }
